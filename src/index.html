@@ -81,7 +81,7 @@
                 <div class="card-content pb-4">
                     <div id="messages-list"></div>
                     <div class="px-4">
-                        <button class="btn btn-block btn-xl btn-outline-primary font-bold mt-3">Start Conversation</button>
+                        <button type="button" id="btn-start-chat" class="btn btn-block btn-xl btn-outline-primary font-bold mt-3">Start Conversation</button>
                     </div>
                 </div>
             </div>
@@ -95,6 +95,30 @@
             </div>
         </div>
     </section>
+</div>
+
+<div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="d-flex align-items-center">
+                    <div class="avatar avatar-md me-3"><img id="chat-avatar" src="" alt=""></div>
+                    <div>
+                        <h5 class="modal-title mb-0" id="chatTitle"></h5>
+                        <small class="text-muted" id="chat-handle"></small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body chat-body" id="chat-thread" aria-live="polite"></div>
+            <div class="modal-footer">
+                <form id="chat-form" class="d-flex w-100 gap-2" autocomplete="off">
+                    <input type="text" id="chat-input" class="form-control" placeholder="Type a message..." maxlength="500" aria-label="Message" required>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
 {% block js %}

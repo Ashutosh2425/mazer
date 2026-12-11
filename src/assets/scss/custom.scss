@@ -60,3 +60,42 @@ $brand-soft: #eef1fc;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
 }
+
+// Chat modal
+.recent-message[role="button"] {
+  cursor: pointer;
+  transition: background 0.15s ease;
+  &:hover,
+  &:focus-visible {
+    background: rgba($brand, 0.08);
+    outline: none;
+  }
+}
+
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 260px;
+  max-height: 55vh;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 0.5rem 0.85rem;
+  border-radius: 1rem;
+  word-break: break-word;
+
+  &.me {
+    align-self: flex-end;
+    background: $brand;
+    color: #fff;
+    border-bottom-right-radius: 0.25rem;
+  }
+
+  &.them {
+    align-self: flex-start;
+    background: rgba(128, 138, 160, 0.18);
+    border-bottom-left-radius: 0.25rem;
+  }
+}

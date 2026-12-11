@@ -96,7 +96,7 @@ function renderComments({ comments }) {
 
 function renderMessages({ messages }) {
   const items = messages.map((m) =>
-    el("div", { className: "recent-message d-flex px-4 py-3" }, [
+    el("div", { className: "recent-message d-flex px-4 py-3", attrs: { role: "button", tabindex: "0", "data-handle": m.handle } }, [
       el("div", { className: "avatar avatar-lg" }, [el("img", { attrs: { src: m.avatar, alt: m.name } })]),
       el("div", { className: "name ms-4" }, [
         el("h5", { className: "mb-1", text: m.name }),
@@ -105,6 +105,56 @@ function renderMessages({ messages }) {
     ])
   )
   $("#messages-list").replaceChildren(...items)
+}
+
+// ---------- chat ----------
+let activeChat = null
+let chatModal = null
+
+function renderThread() {
+  const box = $("#chat-thread")
+  const bubbles = activeChat.thread.map((t) =>
+    el("div", { className: `chat-bubble ${t.from === "me" ? "me" : "them"}`, text: t.text })
+  )
+  box.replaceChildren(...bubbles)
+  box.scrollTop = box.scrollHeight
+}
+
+function openChat(handle) {
+  activeChat = state.messages.find((m) => m.handle === handle) || state.messages[0]
+  if (!activeChat) return
+  $("#chatTitle").textContent = activeChat.name
+  $("#chat-handle").textContent = activeChat.handle
+  $("#chat-avatar").src = activeChat.avatar
+  renderThread()
+  chatModal = chatModal || new bootstrap.Modal($("#chatModal"))
+  chatModal.show()
+  setTimeout(() => $("#chat-input").focus(), 300)
+}
+
+function initChat() {
+  $("#btn-start-chat").addEventListener("click", () => state && openChat(state.messages[0]?.handle))
+  $("#messages-list").addEventListener("click", (e) => {
+    const row = e.target.closest("[data-handle]")
+    if (row) openChat(row.dataset.handle)
+  })
+  $("#messages-list").addEventListener("keydown", (e) => {
+    const row = e.target.closest("[data-handle]")
+    if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openChat(row.dataset.handle) }
+  })
+  $("#chat-form").addEventListener("submit", (e) => {
+    e.preventDefault()
+    const input = $("#chat-input")
+    const text = input.value.trim()
+    if (!text || !activeChat) return
+    activeChat.thread.push({ from: "me", text })
+    input.value = ""
+    renderThread()
+    setTimeout(() => {
+      activeChat.thread.push({ from: "them", text: "Thanks for your message! I'll get back to you soon." })
+      renderThread()
+    }, 900)
+  })
 }
 
 function renderRegions({ regions }) {
@@ -218,5 +268,6 @@ async function load() {
 
 document.addEventListener("DOMContentLoaded", () => {
   $("#btn-refresh").addEventListener("click", load)
+  initChat()
   load()
 })
