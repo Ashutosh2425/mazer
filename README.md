@@ -1,3 +1,43 @@
+# Mazer – Customized Dashboard (Front-End Skill Assessment)
+
+A customized fork of [Mazer](https://github.com/zuramai/mazer) (MIT). The main dashboard (`src/index.html`) is now **fully data-driven** from a JSON file instead of hard-coded markup.
+
+## Setup
+
+```bash
+git clone <your-fork-url> && cd mazer
+npm install --legacy-peer-deps --ignore-scripts   # vite-plugin-static-copy has a peer-dep conflict with Vite 5
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+```
+
+> The page loads `data.json` with `fetch`, so it must be served over HTTP (`npm run dev` or any static server on `dist/`) – opening the HTML via `file://` will show an error banner.
+
+## What changed
+
+| File | Change |
+|---|---|
+| `src/assets/static/data/data.json` | **New.** Sample data: profile, stat cards, yearly visits, regional trends, comments, messages, visitor split. |
+| `src/index.html` | Hard-coded cards, table rows and lists replaced by empty containers (`#stats-row`, `#comments-body`, `#messages-list`, `#regions-body`, `#profile-card`) plus a *Refresh data* button, year selector and error banner. |
+| `src/assets/static/js/pages/dashboard.js` | Rewritten: fetches the JSON, renders every component, builds ApexCharts from the data. |
+| `src/assets/scss/custom.scss` | **New.** Theme layer (rounded cards, hover lift, sidebar accent, spinner, dark-mode tweaks) loaded after Mazer styles. |
+
+## Logic
+
+1. `load()` fetches `DATA_URL` (cache-busted) and stores the result in `state`.
+2. Each `render*()` function builds DOM nodes with a tiny `el()` helper that uses `textContent` only, so JSON values can never inject HTML.
+3. Charts are destroyed and re-created on refresh, so repeated loads do not leak instances.
+4. The year dropdown (`#series-select`) re-renders only the bar chart from `profileVisit.series`.
+5. Fetch failures show a dismissible-style alert instead of a blank page.
+
+To use a real API, change `DATA_URL` in `dashboard.js`; the response only needs to match the shape of `data.json`.
+
+## Responsiveness
+
+Uses Bootstrap 5 grid classes (`col-6 col-lg-3`, `col-xl-4/8`, `table-responsive`); checked at 1280px and 390px widths. Dark mode works through Mazer's existing toggle.
+
+---
+
 <h1 align="center">Mazer Dashboard</h1>
 
 ![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)

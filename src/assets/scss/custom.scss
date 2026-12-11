@@ -1,0 +1,62 @@
+// Custom theme layer for the assessment – loaded after Mazer's own styles.
+// Everything here is additive so upstream Mazer can still be merged.
+
+$brand: #3b4fb8;
+$brand-soft: #eef1fc;
+
+.page-heading h3 {
+  letter-spacing: -0.01em;
+}
+
+// Cards: softer corners, subtle lift on hover
+#main .card {
+  border: 0;
+  border-radius: 0.9rem;
+  box-shadow: 0 2px 10px rgba(25, 42, 70, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#main .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(25, 42, 70, 0.12);
+}
+
+// Region legend dot (replaces the inline SVG icons)
+.region-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+// Sidebar active item accent
+.sidebar-wrapper .sidebar-item.active > .sidebar-link {
+  background: $brand;
+  box-shadow: 0 4px 12px rgba($brand, 0.35);
+}
+
+// Refresh button loading state
+#btn-refresh.is-loading i {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Comments table: stack neatly on phones
+@media (max-width: 575.98px) {
+  #comments-body td.col-3 {
+    min-width: 150px;
+  }
+}
+
+// Dark mode tweaks
+[data-bs-theme="dark"] {
+  #main .card {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+}
